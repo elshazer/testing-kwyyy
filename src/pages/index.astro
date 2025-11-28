@@ -1,16 +1,8 @@
 ---
-import '../styles/global.css';
+import MainLayout from "../layouts/MainLayout.astro";
+
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Kodify</title>
-	</head>
-	<body>
-		<h1>Kodify</h1>
-	</body>
-</html>
+<MainLayout title="home">
+	<h1>Hello, world!</h1>
+</MainLayout>

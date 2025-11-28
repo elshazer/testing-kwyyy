@@ -1,9 +1,11 @@
 
 @theme {
   --color-primary: #091928;
+  --color-primary-70: #091928B2;
   --color-secondary: #F15025;
   --color-tertiary: #F5F5F5;
   --color-white: #FFFFFF;
+  --color-white-100: #FFFFFC;
   --color-gray: #8B8C89;
   --color-richBlack80: rgba(9, 25, 40, 0.8);
   --color-richBlack70: rgba(9, 25, 40, 0.7);
@@ -11,4 +13,8 @@
   --color-coquelicot15: rgba(241, 80, 37, 0.15);
 
   --font-barlow: "Barlow", "sans-serif";
+  --shadow-primary: 0px 4px 15px 0px rgba(0, 0, 0, 0.10);
+  /* FontSize */
+  --text-h1: 3rem; /* 48px */
+  --text-h2: 2rem; /* 32px */
 }

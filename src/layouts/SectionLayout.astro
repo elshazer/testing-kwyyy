@@ -1,0 +1,19 @@
+---
+import { cn } from '@utils/tailwindMerge';
+
+
+interface Props {
+    sectionName: string;
+    class?: string;
+    classInner?: string;
+}
+
+const { sectionName, class: className, classInner } = Astro.props;
+
+---
+
+<div id={sectionName} class:list={cn('', className)} >
+    <div class:list={cn('mx-auto max-w-[1210px] px-4', classInner)} >
+        <slot />
+    </div>
+</div>
