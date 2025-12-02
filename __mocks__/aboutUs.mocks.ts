@@ -40,6 +40,7 @@ export const aboutUsMock = {
                 src: missionImage,
                 alt: 'missionImage'
             },
+            icon: "heroicons--newspaper"
         },
         vision: {
             title: 'Visión',
@@ -47,7 +48,8 @@ export const aboutUsMock = {
             image: {
                 src: visionImage,
                 alt: 'visionImage'
-            }
+            },
+            icon: "trending-up"
         }
     },
 
