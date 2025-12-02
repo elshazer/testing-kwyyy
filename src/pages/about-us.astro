@@ -1,17 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-
 import MainLayout from "@/layouts/MainLayout.astro";
 import SectionLayout from "@/layouts/SectionLayout.astro";
 import ResponsiveImages from '@components/shared/ResponsiveImages.astro';
-
 import InfoCard from '@components/pages/about-us/InfoCard.astro';
 
 import { aboutUsMock } from '@mocks/index';
 
-
 const { hero, missionAndVision } = aboutUsMock;
-
 const { mission, vision } = missionAndVision;
 ---
 
