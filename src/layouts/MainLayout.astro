@@ -7,12 +7,6 @@ interface Props {
 
 const { title } = Astro.props;
 
-// Pages array
-const pageTitles: Record<string, string> = {
-    home: 'Home',
-    about: 'About'
-}
-
 ---
 
 <html lang="en">
@@ -21,7 +15,7 @@ const pageTitles: Record<string, string> = {
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>{pageTitles[title]} - Kodify</title>
+		<title>{title} - Kodify</title>
 	</head>
 	<body>
 		<main>
