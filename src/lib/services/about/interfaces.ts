@@ -3,7 +3,7 @@ export interface ImageInfo {
     alt: string;
 }
 
-export interface TargetInfo {
+export interface ContentInterface {
     title: string;
     subTitle: string;
     image: ImageInfo;
