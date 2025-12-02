@@ -1,11 +1,11 @@
 import kodifyAboutUs from '@assets/images/aboutUs/about-us-kodify.png';
-import heroDesktopImage from '@assets/images/aboutUs/HeroDesktop.png';
-import heroMobileImage from '@assets/images/aboutUs/HeroMobile.png';
-import orangePoints from '@assets/images/aboutUs/orangePoints.svg';
-import whitePoints from '@assets/images/aboutUs/whitePoints.svg';
+import heroDesktopImage from '@assets/images/aboutUs/HeroDesktop.webp';
+import heroMobileImage from '@assets/images/aboutUs/HeroMobile.webp';
+import orangePoints from '@assets/images/aboutUs/orangePoints.webp';
+import whitePoints from '@assets/images/aboutUs/whitePoints.webp';
 import avatar from '@assets/images/aboutUs/profile-members.png';
-import missionImage from '@assets/images/aboutUs/mission.svg';
-import visionImage from '@assets/images/aboutUs/vision.svg';
+import missionImage from '@assets/images/aboutUs/mission.webp';
+import visionImage from '@assets/images/aboutUs/vision.webp';
 
 export const aboutUsMock = {
     hero: {
