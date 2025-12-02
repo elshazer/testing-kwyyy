@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+
+import MainLayout from "@/layouts/MainLayout.astro";
+import SectionLayout from "@/layouts/SectionLayout.astro";
+import ResponsiveImages from '@components/shared/ResponsiveImages.astro';
+
+import { aboutUsMock } from '@mocks/index';
+
+const { hero } = aboutUsMock;
+
+---
+
+<MainLayout title="about">
+    <!-- Hero section -->
+    <SectionLayout 
+        sectionName="about-us-hero" 
+        class="bg-primary" 
+        classInner="relative pt-[48px] pb-[104px] lg:pb-[106px]"
+    >
+        <div class="flex flex-col gap-y-16 items-center justify-center lg:gap-y-[61px]">
+            <div class="flex flex-col gap-6 items-center">
+                <span class="text-white text-h2 font-bold lg:text-h1">
+                    {hero.title}
+                </span>
+                <p class="text-white text-base font-medium text-center mx-7 lg:mx-[358px] lg:text-2xl" set:html={hero.subTitle} />
+            </div>
+            <div class="px-6">
+                <ResponsiveImages 
+                    mobileImageUrl={hero.heroImage.mobile.image.src}
+                    desktopImageUrl={hero.heroImage.desktop.image.src}
+                    alt={hero.heroImage.desktop.alt}
+                />
+            </div>
+        </div>
+        <div class="absolute top-6 right-6 w-[35px] h-[72px] hidden lg:block">
+            <Image
+                quality="max"
+                loading="lazy"
+                format="webp"
+                src={hero.orangePoints.src}
+                alt={hero.orangePoints.alt}
+                class="object-contain w-full h-full"
+            />
+        </div>
+        <div class="absolute bottom-12 left-6 w-[116px] h-9 hidden lg:block">
+            <Image
+                quality="max"
+                loading="lazy"
+                format="webp" 
+                src={hero.whitePoints.src}
+                alt={hero.whitePoints.alt}
+                class="object-contain w-full h-full"
+            />
+        </div>
+    </SectionLayout>

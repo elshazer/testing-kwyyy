@@ -1,0 +1,28 @@
+---
+
+interface Props {
+    mobileImageUrl?: string;
+    desktopImageUrl?: string;
+    alt?: string;
+    href?: string | undefined;
+}
+
+const { mobileImageUrl, desktopImageUrl, alt, href } = Astro.props;
+
+---
+
+
+<figure class="m-0">
+    <a href={href || undefined}>
+        <picture>
+            <source media="(max-width: 959px)" srcset={mobileImageUrl} />
+            <source media="(min-width: 960px)" srcset={desktopImageUrl} />
+            <img 
+                src={desktopImageUrl} 
+                alt={alt} 
+                class="w-full"
+                loading="lazy"
+            />
+        </picture>
+    </a>
+</figure>

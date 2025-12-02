@@ -1,11 +1,9 @@
 
 @theme {
   --color-primary: #091928;
-  --color-primary-70: #091928B2;
   --color-secondary: #F15025;
   --color-tertiary: #F5F5F5;
   --color-white: #FFFFFF;
-  --color-white-100: #FFFFFC;
   --color-gray: #8B8C89;
   --color-richBlack80: rgba(9, 25, 40, 0.8);
   --color-richBlack70: rgba(9, 25, 40, 0.7);
