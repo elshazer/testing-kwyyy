@@ -1,7 +1,4 @@
-export interface ImageInterface {
-    src: ImageMetadata;
-    alt: string;
-}
+import type { ImageInterface } from "../common";
 
 export interface ContentInterface {
     title: string;
