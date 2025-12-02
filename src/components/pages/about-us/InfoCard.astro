@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { content, reverse = false } = Astro.props;
-const { title, subTitle, image: imageInfo, icon } = content;
+const { title, subTitle, image: imageInfo, iconImage } = content;
 ---
 
 <div dir={reverse ? "rtl" : "auto"} class:list={[
@@ -20,7 +20,7 @@ const { title, subTitle, image: imageInfo, icon } = content;
     <div
         dir={reverse ? "ltr" : "auto"}
         class:list={[
-            `bg-white flex flex-col items-center justify-center rounded-[10px] px-6 pt-[30px] pb-8
+            `bg-white flex flex-col items-center justify-center rounded-[10px] px-6 py-6
             shadow-primary lg:flex-row lg:w-[537px] lg:py-[30px] lg:justify-between z-50`,
             { "lg:mr-[-90px]": !reverse },
             { "lg:ml-[-90px]": reverse },
@@ -40,12 +40,24 @@ const { title, subTitle, image: imageInfo, icon } = content;
                 set:html={subTitle}
             />
         </div>
-        <Icon name={icon} size={100} class:list={["text-primary", { "lg:order-1": reverse }]} />
+        <div class:list={[{ "lg:order-1": reverse }]}>
+            <Image 
+                src={iconImage.src}
+                alt={iconImage.alt}
+                quality="max"
+                loading="lazy"
+                format="webp"
+                class="w-full h-full object-contain"
+            />
+        </div>
     </div>
     <div class="hidden min-w-[649px] h-[450px] lg:block">
         <Image
             src={imageInfo.src}
             alt={imageInfo.alt}
+            quality="max"
+            loading="lazy"
+            format="webp"
             class="w-full h-full object-contain"
         />
     </div>

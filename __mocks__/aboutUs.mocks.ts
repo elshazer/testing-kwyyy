@@ -3,7 +3,9 @@ import heroMobileImage from '@assets/images/aboutUs/HeroMobile.webp';
 import orangePoints from '@assets/images/aboutUs/orangePoints.webp';
 import whitePoints from '@assets/images/aboutUs/whitePoints.webp';
 import missionImage from '@assets/images/aboutUs/mission.webp';
+import newspaper from '@assets/images/aboutUs/newspaper.webp';
 import visionImage from '@assets/images/aboutUs/vision.webp';
+import trendUp from '@assets/images/aboutUs/trend-up.webp';
 
 export const aboutUsMock = {
     hero: {
@@ -40,7 +42,10 @@ export const aboutUsMock = {
                 src: missionImage,
                 alt: 'missionImage'
             },
-            icon: "heroicons--newspaper"
+            iconImage: {
+                src: newspaper,
+                alt: 'newspaper'
+            },
         },
         vision: {
             title: 'Visión',
@@ -49,7 +54,10 @@ export const aboutUsMock = {
                 src: visionImage,
                 alt: 'visionImage'
             },
-            icon: "trending-up"
+            iconImage: {
+                src: trendUp,
+                alt: 'trendUp'
+            },
         }
     },
 

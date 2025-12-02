@@ -1,4 +1,4 @@
-export interface ImageInfo {
+export interface ImageInterface {
     src: ImageMetadata;
     alt: string;
 }
@@ -6,6 +6,6 @@ export interface ImageInfo {
 export interface ContentInterface {
     title: string;
     subTitle: string;
-    image: ImageInfo;
-    icon: string;
+    image: ImageInterface;
+    iconImage: ImageInterface;
 }
