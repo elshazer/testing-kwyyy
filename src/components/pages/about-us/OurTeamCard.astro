@@ -1,0 +1,83 @@
+---
+import { Icon } from 'astro-icon/components';
+import { Image } from 'astro:assets';
+import type { TeamMemberInterface } from '@lib/services/about';
+
+interface Props {
+    member: TeamMemberInterface;
+    reverse: boolean;
+}
+
+const { member, reverse } = Astro.props;
+
+---
+
+<div
+    class="bg-white flex flex-col items-center justify-center pb-6 rounded-[10px] shadow-primary lg:py-6 lg:px-[78px] "
+>
+    <!-- Team member position -->
+    <div
+        class="bg-secondary flex flex-row justify-center items-center rounded-tr-[10px] rounded-tl-[10px] w-full mb-3 lg:hidden"
+    >
+            <span
+                class="text-base text-white tracking-[8px] font-semibold text-center"
+            >
+                {member.position}
+            </span>
+    </div>
+    <!-- Team member info -->
+    <div class="flex flex-col items-start px-4 w-full lg:items-center lg:justify-center">
+        <div class:list={[
+            "flex gap-12 items-center justify-between",
+            { "flex-row-reverse": reverse },
+        ]}>
+            <div class="w-[150px] h-[150px]">
+                <Image
+                    src={member.avatar.src}
+                    alt={member.avatar.alt}
+                    quality="max"
+                    loading="lazy"
+                    format="webp"
+                    class="object-cover w-full h-full"
+                />
+            </div>
+            <div class="h-[108px] lg:hidden">
+                <Image
+                    src={member.logo.src}
+                    alt={member.logo.alt}
+                    quality="max"
+                    loading="lazy"
+                    format="webp"
+                    class="object-cover w-full h-full"
+                />
+            </div>
+        </div>
+        <span class:list={["text-primary text-lg font-bold mb-2", { "self-end lg:self-auto": reverse }]}>{member.fullName}</span>
+        <span class:list={["text-richBlack70 text-base font-medium", { "self-end lg:self-auto": reverse }]}>{member.degree}</span>
+    </div>
+    <!-- Social contact -->
+    <div class="flex flex-col px-4 w-full mt-6 gap-4 lg:flex-row lg:justify-center lg:items-center">
+        {
+            member.contact.map((item) => (
+            <a
+                href={item.link}
+                target="_blank"
+                rel="noreferrer"
+                class:list={[
+                    "flex flex-row items-center justify-start gap-x-1.5",
+                    { "hidden lg:block": item.text.length === 0 },
+                    { "flex-row-reverse": reverse },
+                ]}
+            >
+                <Icon
+                    name={item.icon} 
+                    class="text-richBlack70 w-4 h-4 lg:w-6 lg:h-6 lg:text-primary"
+                />
+                <span dir="auto" class="text-richBlack70 text-base font-medium lg:hidden">
+                    {item.text}
+                </span>
+            </a>
+            ))
+        }
+    </div>
+</div>
