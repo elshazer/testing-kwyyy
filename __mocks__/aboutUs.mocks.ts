@@ -1,16 +1,20 @@
 import secondKodifyInitial from '@assets/images/aboutUs/secondKodifyInitial.webp';
+import ourTeamOrangePoints from '@assets/images/aboutUs/team-orange-points.webp';
 import firstKodifyInitial from '@assets/images/aboutUs/firstKodifyInitial.webp';
+import ourTeamWhitePoints from '@assets/images/aboutUs/team-white-points.webp';
 import heroDesktopImage from '@assets/images/aboutUs/HeroDesktop.webp';
 import heroMobileImage from '@assets/images/aboutUs/HeroMobile.webp';
 import orangePoints from '@assets/images/aboutUs/orangePoints.webp';
 import whitePoints from '@assets/images/aboutUs/whitePoints.webp';
 import missionImage from '@assets/images/aboutUs/mission.webp';
-import secondAvatar from '@assets/images/aboutUs/avatar2.webp';
 import newspaper from '@assets/images/aboutUs/newspaper.webp';
-import firstAvatar from '@assets/images/aboutUs/avatar1.webp';
-import thirdAvatar from '@assets/images/aboutUs/avatar3.webp';
 import visionImage from '@assets/images/aboutUs/vision.webp';
+import profile1 from '@assets/images/aboutUs/hamilton.webp';
+import profile5 from '@assets/images/aboutUs/waleska.webp';
 import trendUp from '@assets/images/aboutUs/trend-up.webp';
+import profile2 from '@assets/images/aboutUs/shewin.webp';
+import profile4 from '@assets/images/aboutUs/kevin.webp';
+import profile3 from '@assets/images/aboutUs/sami.webp';
 
 export const aboutUsMock = {
     hero: {
@@ -68,37 +72,23 @@ export const aboutUsMock = {
 
     teammates: {
         title: 'Conoce a nuestro <br class="hidden lg:block" /> equipo',
+        coquelicotLogo: {
+            src: firstKodifyInitial,
+            alt: 'Kodify Initial Logo'
+        },
+        richBlackLogo: {
+            src: secondKodifyInitial,
+            alt: 'Kodify Initial Logo'
+        },
+        orangePoints: {
+            src: ourTeamOrangePoints,
+            alt: 'Team Orange Points'
+        },
+        whitePoints: {
+            src: ourTeamWhitePoints,
+            alt: 'Team White Points'
+        },
         members: [
-            {
-                fullName: 'Samuel Barberena',
-                position: 'Founder & CTO',
-                degree: 'Fronted Developer',
-                contact: [
-                    {
-                        icon: 'linkedin',
-                        link: 'https://www.linkedin.com/in/samuel-barberena/',
-                        text: 'samuel-barberena'
-                    },
-                    {
-                        icon: 'github',
-                        link: 'https://github.com/samuelbarberana',
-                        text: '@SamBarFu'
-                    },
-                    {
-                        icon: 'envelope-fill',
-                        link: 'something@here.com',
-                        text: '',
-                    },
-                ],
-                avatar: {
-                    src: firstAvatar,
-                    alt: 'Profile Image'
-                },
-                logo: {
-                    src: firstKodifyInitial,
-                    alt: 'Kodify Initial'
-                }
-            },
             {
                 fullName: 'Hamilton Garcia',
                 position: 'Founder & CEO',
@@ -114,20 +104,11 @@ export const aboutUsMock = {
                         link: 'https://github.com/HamiltonG98',
                         text: '@HamiltonG98'
                     },
-                    {
-                        icon: 'envelope-fill',
-                        text: '',
-                        link: 'something@here.com',
-                    },
                 ],
                 avatar: {
-                    src: secondAvatar,
+                    src: profile1,
                     alt: 'Profile Image'
                 },
-                logo: {
-                    src: secondKodifyInitial,
-                    alt: 'Kodify Initial'
-                }
             },
             {
                 fullName: 'Edwin Narváez',
@@ -144,20 +125,68 @@ export const aboutUsMock = {
                         link: 'https://github.com/ShewinVega',
                         text: '@Shewin',
                     },
+                ],
+                avatar: {
+                    src: profile2,
+                    alt: 'Profile Image'
+                },
+            },
+            {
+                fullName: 'Samuel Barberena',
+                position: 'Founder & CTO',
+                degree: 'Fronted Developer',
+                contact: [
                     {
-                        icon: 'envelope-fill',
-                        link: 'something@here.com',
-                        text: '',
+                        icon: 'linkedin',
+                        link: 'https://www.linkedin.com/in/samuel-barberena/',
+                        text: 'samuel-barberena'
+                    },
+                    {
+                        icon: 'github',
+                        link: 'https://github.com/samuelbarberana',
+                        text: '@SamBarFu'
                     },
                 ],
                 avatar: {
-                    src: thirdAvatar,
+                    src: profile3,
+                    alt: 'Profile Image'
+                },
+            },
+            {
+                fullName: 'Kevin Salasblanca',
+                position: '',
+                degree: 'UI/UX Designer',
+                contact: [
+                    {
+                        icon: 'linkedin',
+                        link: 'https://www.linkedin.com/in/samuel-barberena/',
+                        text: 'kevin-salasblanca'
+                    },
+                ],
+                avatar: {
+                    src: profile4,
                     alt: 'Profile Image'
                 },
                 logo: {
                     src: firstKodifyInitial,
                     alt: 'Kodify Initial'
                 }
+            },
+            {
+                fullName: 'Waleska Mendieta',
+                position: '',
+                degree: 'Community Manager',
+                contact: [
+                    {
+                        icon: 'linkedin',
+                        link: 'https://www.linkedin.com/in/samuel-barberena/',
+                        text: 'waleska-mendieta'
+                    },
+                ],
+                avatar: {
+                    src: profile5,
+                    alt: 'Profile Image'
+                },
             },
         ],
     },

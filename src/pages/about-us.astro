@@ -82,15 +82,42 @@ const { mission, vision } = missionAndVision;
     >
         <div class="flex flex-col items-center justify-center py-12 gap-y-6 lg:items-start lg:ml-9">
             <span
-                class="text-white font-bold text-2xl lg:text-h3 lg:tracking-[8px] lg:leading-[150%]" 
+                class="text-white font-bold text-2xl lg:text-h3 lg:tracking-[4px] lg:leading-[150%]" 
                 set:html={teammates.title} 
             />
-            <div class="w-full flex flex-col gap-y-6 items-center justify-center lg:flex-row lg:gap-x-5 lg:justify-start">
+            <div class="w-full grid grid-cols-1 gap-6 place-items-center lg:grid-cols-3 lg:place-items-start">
                 {
                     teammates.members.map((member, index) => (
-                        <OurTeamCard member={member} reverse={index % 2 === 0 ? false : true} />
+                        <OurTeamCard 
+                            member={member} 
+                            reverse={index % 2 === 0 ? false : true}
+                            cardLogo={index % 2 === 0 ? teammates.coquelicotLogo : teammates.richBlackLogo}
+                            index={index} 
+                        />
                     ))
                 }
+                <div class="w-[305px] h-[340px] hidden lg:flex lg:flex-col justify-between">
+                    <div class="h-[76px] self-start">
+                        <Image
+                            src={teammates.whitePoints.src}
+                            alt={teammates.whitePoints.alt}
+                            quality="max"
+                            loading="lazy"
+                            format="webp"
+                            class="object-contain w-full h-full"
+                        />
+                    </div>
+                    <div class="h-[76px] self-end">
+                        <Image
+                            src={teammates.orangePoints.src}
+                            alt={teammates.orangePoints.alt}
+                            quality="max"
+                            loading="lazy"
+                            format="webp"
+                            class="object-contain w-full h-full"
+                        />
+                    </div>
+                </div>
             </div>
         </div>
     </SectionLayout>

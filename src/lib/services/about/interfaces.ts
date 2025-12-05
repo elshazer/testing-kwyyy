@@ -17,5 +17,4 @@ export interface TeamMemberInterface {
         text: string;
     }[];
     avatar: ImageInterface;
-    logo: ImageInterface;
 }
