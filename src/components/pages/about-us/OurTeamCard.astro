@@ -16,7 +16,7 @@ const { member, cardLogo, reverse, index } = Astro.props;
 ---
 
 <div
-    class="bg-white min-h-[340px] flex flex-col items-center justify-center pb-7 rounded-[10px] shadow-primary lg:py-6 lg:px-[78px] "
+    class="bg-white max-h-[340px] flex flex-col items-center justify-center pb-7 rounded-[10px] shadow-primary lg:py-6 lg:px-[78px] lg:items-end"
 >
     <!-- Team member position -->
     {
@@ -39,7 +39,7 @@ const { member, cardLogo, reverse, index } = Astro.props;
             "mt-3": member.position.length > 0
         },
         {
-            "mt-8": member.position.length === 0
+            "mt-8 lg:mt-3": member.position.length === 0
         }
     ]}>
         <div class:list={[
