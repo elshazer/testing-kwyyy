@@ -1,14 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@100;300;400;500;600;700&display=swap');
 @import "tailwindcss";
 @import "./theme.css";
+@import "./layers.css";
 
 
 :root {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: var(--font-barlow);
+  font-family: var(--font-barlow);
+}
+
+.active-nav-item-indicator {
+  @apply after:absolute after:bottom-[-26px] after:right-[-5px] after:w-[calc(100%+10px)] after:h-1 after:block after:cursor-default after:content-[''] after:bg-primary;
 }
