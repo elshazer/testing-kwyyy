@@ -1,0 +1,22 @@
+---
+import { SocialMenu } from '@/constants/menu';
+import { Icon } from 'astro-icon/components';
+---
+
+<div class="mb-14">
+	<ul id="nav-menu-ul" class="flex cursor-pointer flex-row gap-4">
+		{
+			SocialMenu.map((item) => (
+				<li>
+					<a
+						class="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-white"
+						href={item.link}
+						target="_blank"
+					>
+						<Icon class="text-black" name={item.icon} size={16} />
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</div>

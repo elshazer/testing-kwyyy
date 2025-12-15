@@ -1,0 +1,36 @@
+---
+import { CONFIG, type ContactMenuItem } from '@/constants/config';
+import Socials from './socials.astro';
+
+const getLink = (contact: ContactMenuItem) => {
+	if (contact.isEmail) {
+		return `mailto:${contact.link}`;
+	}
+	return contact.link;
+};
+---
+
+<div class="mb-14">
+	<h3 class="mb-4 text-base font-bold text-white">Contacto</h3>
+	<ul
+		id="nav-menu-ul"
+		class="mb-5 flex cursor-pointer flex-col items-start justify-center gap-4 md:pr-12"
+	>
+		{
+			CONFIG.CONTACT?.map((item) => (
+				<li class="text-base font-medium text-white">
+					<a
+						href={getLink(item)}
+						target={item?.link?.startsWith('http') ? '_blank' : '_self'}
+						rel="noopener noreferrer"
+					>
+						{item?.label || item?.link}
+					</a>
+				</li>
+			))
+		}
+	</ul>
+	<div>
+		<Socials />
+	</div>
+</div>
