@@ -4,10 +4,11 @@ import MainLayout from "@/layouts/MainLayout.astro";
 import SectionLayout from "@/layouts/SectionLayout.astro";
 import ResponsiveImages from '@components/shared/ResponsiveImages.astro';
 import InfoCard from '@components/pages/about-us/InfoCard.astro';
+import OurTeamCard from '@components/pages/about-us/OurTeamCard.astro';
 
 import { aboutUsMock } from '@mocks/index';
 
-const { hero, missionAndVision } = aboutUsMock;
+const { hero, missionAndVision, teammates } = aboutUsMock;
 const { mission, vision } = missionAndVision;
 ---
 
@@ -20,7 +21,7 @@ const { mission, vision } = missionAndVision;
     >
         <div class="flex flex-col gap-y-16 items-center justify-center lg:gap-y-[61px]">
             <div class="flex flex-col gap-6 items-center">
-                <span class="text-white text-[32px] font-bold lg:text-5xl">
+                <span class="text-white text-h4 font-bold lg:text-5xl">
                     {hero.title}
                 </span>
                 <p class="text-white text-base font-medium text-center mx-7 lg:mx-[358px] lg:text-2xl" set:html={hero.subTitle} />
@@ -70,6 +71,54 @@ const { mission, vision } = missionAndVision;
                     content={vision}
                     reverse
                 />
+            </div>
+        </div>
+    </SectionLayout>
+
+    <SectionLayout
+        sectionName="about-us-teammates"
+        class="bg-primary"
+    >
+        <div class="flex flex-col items-center justify-center py-12 gap-y-6 lg:items-start lg:ml-9">
+            <span
+                class="text-white font-bold text-2xl lg:text-h3 lg:tracking-[4px] lg:leading-[150%]" 
+                set:html={teammates.title} 
+            />
+        <div>
+        </div>
+            <div class="w-full grid grid-cols-1 gap-6 place-items-center lg:grid-cols-3 lg:place-items-start">
+                {
+                    teammates.members.map((member, index) => (
+                        <OurTeamCard 
+                            member={member} 
+                            reverse={index % 2 === 0 ? false : true}
+                            cardLogo={index % 2 === 0 ? teammates.coquelicotLogo : teammates.richBlackLogo}
+                            index={index} 
+                        />
+                    ))
+                }
+                <div class="w-[305px] h-[309px] hidden lg:flex lg:flex-col justify-between">
+                    <div class="h-[76px] self-start">
+                        <Image
+                            src={teammates.whitePoints.src}
+                            alt={teammates.whitePoints.alt}
+                            quality="max"
+                            loading="lazy"
+                            format="webp"
+                            class="object-contain w-full h-full"
+                        />
+                    </div>
+                    <div class="h-[76px] self-end">
+                        <Image
+                            src={teammates.orangePoints.src}
+                            alt={teammates.orangePoints.alt}
+                            quality="max"
+                            loading="lazy"
+                            format="webp"
+                            class="object-contain w-full h-full"
+                        />
+                    </div>
+                </div>
             </div>
         </div>
     </SectionLayout>
