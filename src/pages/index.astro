@@ -1,8 +1,28 @@
 ---
-import MainLayout from "../layouts/MainLayout.astro";
-
+import SectionLayout from '@/layouts/SectionLayout.astro';
+import MainLayout from '@layouts/MainLayout.astro';
 ---
 
-<MainLayout title="home">
-	<h1>Hello, world!</h1>
+<MainLayout
+	title="home"
+	navbarProps={{
+		theme: 'dark',
+		showBorderBottom: true,
+		isOverlay: true
+	}}
+>
+	<SectionLayout sectionName="about-us-hero" class="bg-primary" classInner="pb-30">
+		<div class="h-screen w-full bg-amber-200 pt-[76px]">
+			<h1 class="text-primary p-10 text-3xl">
+				Aquí va el home pero el diseñador quiere cambiar el diseño así que toca esperarlo :) <br /> (Ojalá
+				que no cambie el navbar)
+			</h1>
+		</div>
+		<div class="my-10 flex h-screen w-full items-center justify-center bg-orange-600">
+			<h1 class="text-primary p-10 text-5xl">Sección 2</h1>
+		</div>
+		<div class="my-`0` flex h-screen w-full items-center justify-center bg-orange-600">
+			<h1 class="text-primary p-10 text-5xl">Sección 3</h1>
+		</div>
+	</SectionLayout>
 </MainLayout>

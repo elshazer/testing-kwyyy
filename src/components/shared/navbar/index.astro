@@ -1,0 +1,80 @@
+---
+import LanguageSwitcher from '@components/common/LanguageSwitcher.astro';
+import Logo from '@components/common/Logo.astro';
+import { CONFIG } from '@constants/config';
+import NavMenu from './NavMenu.astro';
+import NavbarMobile from './NavbarMobile.astro';
+import type { NavbarProps } from './helpers';
+
+export interface Props extends NavbarProps {}
+
+const {
+	id = 'navbar-kodify',
+	theme = 'light',
+	showBorderBottom = false,
+	isOverlay = false,
+	maxWidthClass = CONFIG.LAYOUT.MAX_WIDTH,
+	scrollFFixedNavThreshold = 20
+} = Astro.props;
+---
+
+<header
+	id={id}
+	class:list={[
+		'group/root_header shadow-primary fixed right-0 left-0 w-full bg-white md:static md:bg-transparent md:shadow-none',
+		{
+			'md:fixed!': isOverlay
+		},
+		'data-[fixed=true]:shadow-primary! data-[fixed=true]:fixed! data-[fixed=true]:right-0 data-[fixed=true]:left-0 data-[fixed=true]:z-50 data-[fixed=true]:bg-white!',
+		'md:data-[fixed=true]:animate-slide-down'
+	]}
+	data-fixed="false"
+	data-mobile-collapsed="true"
+>
+	<!-- navbar desktop -->
+	<div class:list={['mx-auto px-4', `${maxWidthClass}`]}>
+		<div
+			class:list={[
+				'hidden px-4 py-5 md:block',
+				{ 'border-primary border-b-2': showBorderBottom && theme === 'dark' },
+				{ 'border-b-2 border-white': showBorderBottom && theme === 'light' },
+				'group-data-[fixed=true]/root_header:border-none'
+			]}
+		>
+			<div class="flex flex-row flex-wrap justify-between">
+				<span class="hidden group-data-[fixed=false]/root_header:block">
+					<Logo variant={theme} />
+				</span>
+				<span class="hidden group-data-[fixed=true]/root_header:block">
+					<Logo variant="dark" />
+				</span>
+				<div class="!md:max-h-full hidden w-100 flex-row gap-10 md:flex md:w-auto">
+					<NavMenu theme={theme} />
+					<LanguageSwitcher theme={theme} />
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- navbar mobile -->
+	<div class="block px-4 py-5 md:hidden">
+		<NavbarMobile />
+	</div>
+</header>
+
+<script define:vars={{ id, scrollFFixedNavThreshold }}>
+	document.addEventListener('DOMContentLoaded', function () {
+		const navbar = document.getElementById(id);
+		const SCROLL_LIMIT = scrollFFixedNavThreshold;
+
+		const updateNavbarState = (isFixed) => {
+			if (navbar) {
+				navbar.dataset.fixed = isFixed;
+			}
+		};
+
+		window.addEventListener('scroll', () => {
+			const shouldBeFixed = window.scrollY >= SCROLL_LIMIT;
+			updateNavbarState(shouldBeFixed);
+		});
+	});
+</script>

@@ -1,0 +1,42 @@
+---
+import LanguageSwitcher from '@components/common/LanguageSwitcher.astro';
+import Logo from '@components/common/Logo.astro';
+import { Icon } from 'astro-icon/components';
+import NavMenu from './NavMenu.astro';
+---
+
+<div class="flex flex-row flex-wrap justify-between">
+	<Logo variant="dark" />
+	<Icon class="text-primary menu-dropdown-button_mobile sm:hidden" name="menu-rounded" size={32} />
+	<div
+		class="menu-dropdown_mobile md:menu-dropdown mt-7 hidden w-100 flex-row gap-4 rounded-[10px] bg-gray-100 p-6 md:hidden md:w-auto"
+	>
+		<NavMenu theme="dark" />
+		<LanguageSwitcher type="toggle" theme="light" />
+	</div>
+</div>
+
+<script>
+	import { ToggleContent } from '@lib/ToggleContent';
+
+	document.addEventListener('DOMContentLoaded', function () {
+		const navbar = document.getElementById('navbar-kodify');
+
+		if (navbar) {
+			const toggleMenu = new ToggleContent(
+				'.menu-dropdown_mobile',
+				'.menu-dropdown-button_mobile',
+				{
+					onOpen() {
+						navbar.dataset.mobileCollapsed = 'false';
+					},
+					onClose() {
+						navbar.dataset.mobileCollapsed = 'true';
+					}
+				}
+			);
+
+			toggleMenu.init();
+		}
+	});
+</script>

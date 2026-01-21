@@ -1,0 +1,41 @@
+---
+import { Menu } from '@constants/menu';
+
+const currentPath = Astro.url.pathname;
+
+interface Props {
+	theme?: 'light' | 'dark';
+}
+
+const { theme = 'light' } = Astro.props;
+---
+
+<div class="active-item flex flex-row items-center justify-center">
+	<ul
+		id="nav-menu-ul"
+		class="flex cursor-pointer flex-col items-center justify-center gap-4 md:flex-row"
+	>
+		{
+			Menu.map((item) => (
+				<li
+					class:list={[
+						'text-richBlack80 relative w-[200px] rounded-[10px] text-center font-medium hover:font-bold md:w-auto md:bg-transparent!',
+						'aria-current:bg-richBlack15 aria-current:font-bold',
+						"md:aria-current:after:absolute md:aria-current:after:right-[-5px] md:aria-current:after:bottom-[-26px] md:aria-current:after:block md:aria-current:after:h-1 md:aria-current:after:w-[calc(100%+10px)] md:aria-current:after:cursor-default md:aria-current:after:content-['']",
+						'group-data-[fixed=true]/root_header:text-richBlack80 group-data-[fixed=true]/root_header:aria-current:text-richBlack80 group-data-[fixed=true]/root_header:aria-current:after:bg-primary',
+						{
+							'text-richBlack80 aria-current:text-primary aria-current:after:bg-primary':
+								theme === 'dark'
+						},
+						{
+							'text-white-80 aria-current:text-white aria-current:after:bg-white': theme === 'light'
+						}
+					]}
+					aria-current={currentPath.startsWith(item.route) ? 'true' : 'false'}
+				>
+					{item.label}
+				</li>
+			))
+		}
+	</ul>
+</div>

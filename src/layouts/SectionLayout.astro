@@ -1,5 +1,6 @@
 ---
 import { cn } from '@utils/tailwindMerge';
+import { CONFIG } from '@constants/config';
 
 
 interface Props {
@@ -13,7 +14,7 @@ const { sectionName, class: className, classInner } = Astro.props;
 ---
 
 <div id={sectionName} class:list={cn('', className)} >
-    <div class:list={cn('mx-auto max-w-[1210px] px-4', classInner)} >
+    <div class:list={cn(`mx-auto ${CONFIG.LAYOUT.MAX_WIDTH} px-4`, classInner)} >
         <slot />
     </div>
 </div>
