@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import { getLogoSrc } from './helpers';
+
+interface Props {
+	id?: string;
+	variant: 'light' | 'dark';
+	showSlogan?: boolean;
+	width?: number;
+	height?: number;
+}
+
+const {
+	id = 'logo-kodify',
+	variant = 'dark',
+	showSlogan = false,
+	width = 100,
+	height = 35
+} = Astro.props;
+
+const logo = getLogoSrc(variant, showSlogan);
+---
+
+<a id={id} href="/">
+	<Image src={logo} alt="Kodify" loading="lazy" quality="max" width={width} height={height} />
+</a>
