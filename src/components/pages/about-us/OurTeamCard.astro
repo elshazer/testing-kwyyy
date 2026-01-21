@@ -1,0 +1,115 @@
+---
+import { Icon } from 'astro-icon/components';
+import { Image } from 'astro:assets';
+import Tooltip from '@components/shared/Tooltip.astro';
+import type { TeamMemberInterface } from '@lib/services/about';
+import type { ImageInterface } from '@/lib/services/common';
+
+interface Props {
+    member: TeamMemberInterface;
+    cardLogo: ImageInterface;
+    index: number;
+    reverse: boolean;
+}
+
+const { member, cardLogo, reverse, index } = Astro.props;
+
+---
+
+<div
+    class:list={[
+        "bg-white min-h-[300px] flex flex-col items-center justify-start pb-7 rounded-[10px] shadow-primary group/card lg:pb-6",
+        { "pb-[62px]": member.position.length === 0 }
+    ]}
+>
+    <!-- Team member position -->
+    {
+        member.position.length > 0 && (
+            <div
+                class:list={[
+                    `flex flex-row justify-center items-center rounded-t-[10px] w-full lg:invisible 
+                    lg:group-hover/card:visible lg:group-hover/card:transition lg:group-hover/card:duration-300
+                    lg:group-hover/card:self-start lg:group-hover/card:border-[0.5px] lg:group-hover/card:border-white`, 
+                    index % 2 === 0 ? "bg-secondary lg:border-[0.5px] lg:border-white" 
+                    : "bg-primary border-[0.5px] border-white",
+                ]}
+            >
+                    <span
+                        class="text-base text-white tracking-[5px] font-semibold text-center"
+                    >
+                        {member.position}
+                    </span>
+            </div>
+        )
+    }
+    <!-- Team member info -->
+    <div class:list={[
+        "flex flex-col items-start px-4 w-full lg:items-center lg:justify-center lg:px-[78px]",
+        {
+            "mt-3 lg:mt-2": member.position.length > 0
+        },
+        {
+            "mt-8": member.position.length === 0
+        }
+    ]}>
+        <div class:list={[
+            "flex gap-[46px] items-center justify-between",
+            { "flex-row-reverse": reverse },
+        ]}>
+            <div class="w-[150px]">
+                <Image
+                    src={member.avatar.src}
+                    alt={member.avatar.alt}
+                    quality="max"
+                    loading="lazy"
+                    format="webp"
+                    class="object-cover w-full h-full"
+                />
+            </div>
+            <div class="h-[100px] lg:hidden">
+                <Image
+                    src={cardLogo.src}
+                    alt={cardLogo.alt}
+                    quality="max"
+                    loading="lazy"
+                    format="webp"
+                    class="object-cover w-full h-full"
+                />
+            </div>
+        </div>
+        <span class:list={["text-primary text-lg font-bold mb-1", { "self-end lg:self-auto": reverse }]}>{member.fullName}</span>
+        <span class:list={["text-richBlack70 text-base font-medium", { "self-end lg:self-auto": reverse }]}>{member.degree}</span>
+    </div>
+    <!-- Social contact -->
+    <div class="flex flex-col px-4 w-full mt-6 gap-4 lg:flex-row lg:justify-center lg:items-center lg:gap-3">
+        {
+            member.contact.map((item) => (
+            <a
+                href={item.link}
+                target="_blank"
+                rel="noreferrer"
+                class:list={[
+                    "flex flex-row items-center justify-start gap-x-1.5",
+                    { "flex-row-reverse": reverse },
+                ]}
+            >
+                <Tooltip
+                    tooltipClass="hidden lg:block"
+                    align='left'
+                    content={{
+                        title: item.text,
+                    }}
+                >
+                    <Icon
+                        name={item.icon} 
+                        class="text-richBlack70 w-4 h-4 lg:w-6 lg:h-6 lg:text-primary"
+                    />
+                </Tooltip>
+                <span dir="auto" class="text-richBlack70 text-base font-medium lg:hidden">
+                    {item.text}
+                </span>
+            </a>
+            ))
+        }
+    </div>
+</div>

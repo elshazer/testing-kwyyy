@@ -1,0 +1,47 @@
+---
+import { cn } from '@/utils/tailwindMerge';
+import type { TooltipContentInterface } from '@/lib/services/common';
+
+
+interface Props {
+    tooltipClass?: string;
+    align: 'left' | 'right' | 'center';
+    mobile?: boolean;
+    content: TooltipContentInterface,
+}
+
+const { tooltipClass: className, content, align, mobile = false } = Astro.props;
+const { color = 'primary', title, titleClass } = content;
+
+---
+<div class="group">
+    <div class="relative">
+        <div class="relative w-full">
+            <slot />
+            <div class:list={[
+                cn(`absolute bottom-full -top-2 w-2 h-2 -mt-1 bg-${color} rotate-45 rounded-none left-[50%] transform -translate-x-1/2 invisible opacity-0 group-hover:visible group-hover:opacity-100 transition duration-300`),
+                {
+                    'hidden lg:block': mobile === false,
+                }
+            ]} />
+        </div>
+        <div class:list={[
+            cn(
+                `absolute z-10 ${align === 'center' ? 'left' : align}-1/2 transform bottom-full mb-2 p-2 bg-${color} rounded-[5px]
+                invisible opacity-0 group-hover:visible group-hover:opacity-100 transition duration-300`,
+                className
+            ),
+            {
+                '-translate-x-1/4': align === 'left',
+                'translate-x-1/5': align === 'right',
+                '-translate-x-1/2': align === 'center',
+            }
+        ]}
+        >
+            <span class={cn("text-white text-base whitespace-nowrap", titleClass)}>
+                {title}
+            </span>
+
+        </div>
+    </div>
+</div>
