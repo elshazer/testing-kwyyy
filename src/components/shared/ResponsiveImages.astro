@@ -1,28 +1,28 @@
 ---
+import { cn } from '@/utils/tailwindMerge';
 
 interface Props {
-    mobileImageUrl?: string;
-    desktopImageUrl?: string;
-    alt?: string;
-    href?: string | undefined;
+	mobileImageUrl?: string;
+	desktopImageUrl?: string;
+	alt?: string;
+	href?: string | undefined;
+	classNameImage?: string;
 }
 
-const { mobileImageUrl, desktopImageUrl, alt, href } = Astro.props;
-
+const { mobileImageUrl, desktopImageUrl, alt, href, classNameImage } = Astro.props;
 ---
 
-
 <figure class="m-0">
-    <a href={href || undefined}>
-        <picture>
-            <source media="(max-width: 959px)" srcset={mobileImageUrl} />
-            <source media="(min-width: 960px)" srcset={desktopImageUrl} />
-            <img 
-                src={desktopImageUrl} 
-                alt={alt} 
-                class="w-full"
-                loading="lazy"
-            />
-        </picture>
-    </a>
+	<a href={href || undefined}>
+		<picture>
+			<source media="(max-width: 959px)" srcset={mobileImageUrl} />
+			<source media="(min-width: 960px)" srcset={desktopImageUrl} />
+			<img
+				src={desktopImageUrl}
+				alt={alt}
+				class:list={cn('h-full w-full', classNameImage)}
+				loading="lazy"
+			/>
+		</picture>
+	</a>
 </figure>

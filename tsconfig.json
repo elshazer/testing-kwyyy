@@ -14,7 +14,8 @@
       "@assets/*": ["./src/assets/*"],
       "@lib/*": ["./src/lib/*"],
       "@services/*": ["./src/lib/services/*"],
-      "@constants/*": ["./src/constants/*"]
+      "@constants/*": ["./src/constants/*"],
+      "@images/*" :["./src/assets/images/*"]
     }
   }
 }

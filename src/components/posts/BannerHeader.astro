@@ -1,0 +1,22 @@
+---
+import '@styles/global.css';
+import ResponsiveImages from '@components/shared/ResponsiveImages.astro';
+
+const { post } = Astro.props;
+const frontmatter = post.data;
+---
+
+<div class="mb-3">
+	<ResponsiveImages
+		mobileImageUrl={frontmatter.images.mobile.path.src}
+		desktopImageUrl={frontmatter.images.desktop.path.src}
+		alt={frontmatter.images.mobile.alt}
+		classNameImage="object-cover rounded-lg"
+	/>
+
+	<h1
+		class="text-primary md:text-h3 wrap-break-words mt-4 text-2xl leading-tight font-bold whitespace-normal"
+	>
+		{frontmatter.title}
+	</h1>
+</div>
