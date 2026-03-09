@@ -1,0 +1,24 @@
+---
+import { Icon } from "astro-icon/components";
+
+
+
+
+---
+
+<div
+	class="notifications w-xs md:w-[334px] bg-[rgba(9,25,40,0.1)] text-primary mb-7 rounded-lg px-3 py-6 text-center"
+>
+	<h2 class="text-h5 font-semibold">Recibe notificaciones del blog!</h2>
+	<form action="/submit" method="POST" class="relative w-full max-w-xs">
+		<input
+			type="text" placeholder="E-mail"
+			class="focus:ring-secondary w-full rounded-lg border border-none bg-white px-3 py-2 shadow-primary focus:ring-2 focus:outline-none"
+		/>
+
+		<button type="submit" class="absolute top-1/2 right-2 -translate-y-1/2">
+			<Icon name="send" class="w-4" title="Send" />
+		</button>
+	</form>
+	
+</div>

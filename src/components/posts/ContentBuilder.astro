@@ -1,0 +1,15 @@
+---
+import Share from './Share.astro';
+import Tags from './Tags.astro';
+const { post } = Astro.props;
+---
+
+<section
+	class="prose prose-h2:scroll-mt-24 prose-h2:font-bold prose-p:text-base prose-h2:text-h6  lg:prose-h2:text-title prose-h2:mt-0 prose-h2:mb-0 text-primary prose-p:text-justify lg:prose-p:text-h6 max-w-none"
+>
+	<slot />
+	<div class="flex gap-2.5 mb-3">
+		<Tags post={post} />
+	</div>
+	<Share></Share>
+</section>

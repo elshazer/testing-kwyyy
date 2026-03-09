@@ -1,0 +1,30 @@
+---
+import ResponsiveImages from '@components/shared/ResponsiveImages.astro';
+import Author from '@components/posts/Author.astro';
+
+const { post } = Astro.props;
+const frontmatter = post.data;
+const foundTags = frontmatter.tags.find((tag) => tag === 'Programming');
+---
+
+<div class="w-[350px] sm:w-[328px]">
+	<div class="relative">
+		<div class="h-[236px] [&>figure]:h-full">
+			<ResponsiveImages
+				mobileImageUrl={frontmatter.images.mobile.path.src}
+				desktopImageUrl={frontmatter.images.desktop.path.src}
+				alt={frontmatter.images.mobile.alt}
+				classNameImage="object-cover rounded-lg"
+			/>
+		</div>
+		<h3
+			class="bg-tertiary text-primary absolute bottom-2 left-2 rounded-3xl px-1.5 py-0.75 text-sm font-normal"
+		>
+			{foundTags}
+		</h3>
+	</div>
+	<a href={`/posts/${post.slug}`} class="text-primary text-xl font-bold hover:underline">
+		{frontmatter.title}
+	</a>
+	<Author post={post} />
+</div>

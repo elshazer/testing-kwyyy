@@ -2,6 +2,7 @@
 @import "tailwindcss";
 @import "./theme.css";
 @import "./layers.css";
+@plugin "@tailwindcss/typography";
 
 
 :root {

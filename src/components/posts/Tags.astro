@@ -1,0 +1,11 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	post: CollectionEntry<'blog'>;
+}
+const { post } = Astro.props;
+const { tags } = post.data;
+---
+
+{tags.map((tag) => <div class="bg-secondary text-white text-sm  lg:text-base rounded-[10px] px-2 py-1">{tag}</div>)}

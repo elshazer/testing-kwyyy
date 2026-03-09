@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import isotypeWhite from '@images/posts/isotypeWhite.webp';
+import { Icon } from 'astro-icon/components';
+import { formartDate, formartTime } from '@utils/dateFormatter';
+
+const { post } = Astro.props;
+const frontmatter = post.data;
+---
+
+<div class="m-3 flex">
+	<div
+		class="bg-primary mr-3 flex h-[50px] w-[50px] items-center justify-center overflow-hidden rounded-full"
+	>
+		<Image
+			quality="max"
+			loading="lazy"
+			format="webp"
+			class="h-5 w-5"
+			src={isotypeWhite}
+			alt="Logo Kodify"
+		/>
+	</div>
+	<div class="text-gray text-xs font-light md:text-base">
+		<div class="mb-1 flex text-center">
+			<div class="text-primary">{frontmatter.author}</div>
+			<span class="mx-1">•</span>
+			<div>{formartDate(frontmatter.date)}</div>
+		</div>
+		<div class="flex items-center gap-2 text-sm md:text-base">
+			<Icon name="clock" class="w-4" title="Clock" />
+			{formartTime(frontmatter.date)}
+		</div>
+	</div>
+</div>
